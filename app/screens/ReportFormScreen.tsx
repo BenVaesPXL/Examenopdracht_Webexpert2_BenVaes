@@ -36,13 +36,13 @@ interface Touched {
 }
 
 type RootStackParamList = {
-  ReportForm: { roomId?: string };
+  ReportForm: { roomId?: string; returnToRoomId?: string };
 };
 
 type ReportFormRouteProp = RouteProp<RootStackParamList, 'ReportForm'>;
 
 export default function ReportFormScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const route = useRoute<ReportFormRouteProp>();
   const toast = useToast();
   const { currentUser } = useAuth();
@@ -64,6 +64,20 @@ export default function ReportFormScreen() {
     description: false,
     contactInfo: false,
   });
+
+  const returnToRoomId = route.params?.returnToRoomId;
+
+  const navigateBackToOrigin = () => {
+    if (returnToRoomId) {
+      navigation.navigate('Lokalen' as never, {
+        screen: 'RoomDetail',
+        params: { id: returnToRoomId },
+      } as never);
+      return;
+    }
+
+    navigation.goBack();
+  };
 
   useEffect(() => {
     const loadRooms = async () => {
@@ -196,6 +210,8 @@ export default function ReportFormScreen() {
         contactInfo: false,
       });
 
+      navigateBackToOrigin();
+
     } catch (error) {
       const errorToast = handleFormError(error, 'Report Form');
       toast.showToast(errorToast);
@@ -226,7 +242,7 @@ export default function ReportFormScreen() {
           {/* Back Button */}
           <TouchableOpacity 
             style={styles.backButton} 
-            onPress={() => navigation.goBack()}
+            onPress={navigateBackToOrigin}
           >
             <Text style={styles.backButtonText}>← BACK</Text>
           </TouchableOpacity>
