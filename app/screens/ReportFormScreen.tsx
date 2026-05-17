@@ -8,7 +8,7 @@ import { useAuth } from '../providers/AuthContext';
 import { useToast } from '../providers/ToastContext';
 import { validateReportForm, sanitizeText } from '../utils/validation';
 import { handleFormError } from '../utils/errorHandling';
-import { getRooms, Room, createReport } from '../api/api';
+import { getRooms, Room, createReport, ReportStatus } from '../api/api';
 import OfflineBanner from '../components/OfflineBanner';
 
 interface FormData {
@@ -170,7 +170,7 @@ export default function ReportFormScreen() {
         userId: currentUser.id,
         type: formData.problemType,
         description: formData.description,
-        status: 'Open',
+        status: 'Open' as ReportStatus,
         createdAt: new Date().toISOString().split('T')[0],
       };
 

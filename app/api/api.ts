@@ -19,13 +19,15 @@ export interface Schedule {
     day: string;
 }
 
+export type ReportStatus = 'Open' | 'In Behandeling' | 'Opgelost';
+
 export interface Report {
     id?: string;
     roomId: string;
     userId: string;
     type: string;
     description: string;
-    status: string;
+    status: ReportStatus;
     createdAt: string;
 }
 
@@ -63,6 +65,16 @@ export const createReport = async (report: Omit<Report, 'id'>): Promise<Report> 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(report),
     });
+    return response.json();
+};
+
+export const updateReportStatus = async (id: string, status: ReportStatus): Promise<Report> => {
+    const response = await fetch(`${BASE_URL}/reports/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+    });
+
     return response.json();
 };
 

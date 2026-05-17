@@ -1,15 +1,15 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { DrawerActions, useNavigation } from '@react-navigation/native';
 import { useAuth } from '../providers/AuthContext';
 
 export default function ProfielScreen() {
     const navigation = useNavigation();
-    const { currentUser } = useAuth();
+    const { currentUser, isCampusbeheer } = useAuth();
 
     return (
         <SafeAreaView style={styles.container}>
-            <View style={styles.content}>
+            <ScrollView style={styles.scrollView} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 <TouchableOpacity
                     style={styles.menuButton}
                     onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
@@ -42,7 +42,31 @@ export default function ProfielScreen() {
                         <Text style={styles.infoValue}>{currentUser?.role || '-'}</Text>
                     </View>
                 </View>
-            </View>
+
+                {isCampusbeheer && (
+                    <View style={styles.section}>
+                        <Text style={styles.sectionTitle}>Campusbeheer</Text>
+                        <View style={styles.adminCard}>
+                            <View style={styles.adminCardHeader}>
+                                <View style={styles.badge}>
+                                    <Text style={styles.badgeText}>Campusbeheer</Text>
+                                </View>
+                                <Text style={styles.adminCardTitle}>Submissions overview</Text>
+                                <Text style={styles.adminCardText}>
+                                    Review report submissions and move them through the workflow.
+                                </Text>
+                            </View>
+
+                            <TouchableOpacity
+                                style={styles.adminButton}
+                                onPress={() => navigation.navigate('ReportOverview' as never)}
+                            >
+                                <Text style={styles.adminButtonText}>View submissions</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                )}
+            </ScrollView>
         </SafeAreaView>
     );
 }
@@ -53,8 +77,11 @@ const styles = StyleSheet.create({
         backgroundColor: '#131313',
     },
     content: {
-        flex: 1,
         padding: 24,
+        gap: 0,
+    },
+    scrollView: {
+        flex: 1,
     },
     menuButton: {
         alignSelf: 'flex-start',
@@ -133,5 +160,53 @@ const styles = StyleSheet.create({
     infoValue: {
         color: '#e5e2e1',
         fontSize: 16,
+    },
+    adminCard: {
+        backgroundColor: '#1c1b1b',
+        borderRadius: 4,
+        borderWidth: 1,
+        borderColor: '#353535',
+        padding: 16,
+        gap: 14,
+    },
+    adminCardHeader: {
+        gap: 8,
+    },
+    badge: {
+        alignSelf: 'flex-start',
+        backgroundColor: 'rgba(230, 195, 100, 0.15)',
+        borderRadius: 999,
+        paddingHorizontal: 10,
+        paddingVertical: 6,
+    },
+    badgeText: {
+        color: '#e6c364',
+        fontSize: 11,
+        fontWeight: 'bold',
+        textTransform: 'uppercase',
+        letterSpacing: 0.8,
+    },
+    adminCardTitle: {
+        color: '#e5e2e1',
+        fontSize: 18,
+        fontWeight: 'bold',
+    },
+    adminCardText: {
+        color: '#d0c5b2',
+        fontSize: 14,
+        lineHeight: 20,
+    },
+    adminButton: {
+        backgroundColor: '#e6c364',
+        borderRadius: 4,
+        paddingVertical: 14,
+        alignItems: 'center',
+    },
+    adminButtonText: {
+        color: '#131313',
+        fontSize: 14,
+        fontWeight: 'bold',
+        textTransform: 'uppercase',
+        letterSpacing: 1.2,
     },
 });

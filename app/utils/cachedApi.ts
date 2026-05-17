@@ -1,5 +1,5 @@
-import {getRooms, getRoom, getScheduleByRoom, getReports, Room, Schedule, Report, createReport} from '../api/api';
-import { getCache, setCache, CACHE_KEYS } from '../utils/cache';
+import {getRooms, getRoom, getScheduleByRoom, getReports, Room, Schedule, Report, createReport, updateReportStatus, ReportStatus} from '../api/api';
+import { getCache, setCache, clearCache, CACHE_KEYS } from '../utils/cache';
 import { isConnected } from '../utils/network';
 
 export async function getCachedRooms(): Promise<Room[]> {
@@ -88,3 +88,17 @@ export async function submitReport(report: Omit<Report, 'id'>): Promise<Report> 
 
     return createReport(report);
 }
+
+export async function updateCachedReportStatus(reportId: string, status: ReportStatus): Promise<Report> {
+    const online = await isConnected();
+
+    if (!online) {
+        throw new Error('You are offline. Please connect to the internet to update a report.');
+    }
+
+    const updatedReport = await updateReportStatus(reportId, status);
+    await clearCache(CACHE_KEYS.REPORTS);
+
+    return updatedReport;
+}
+
