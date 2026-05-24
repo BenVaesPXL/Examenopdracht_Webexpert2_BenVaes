@@ -5,6 +5,7 @@ import { getUsers, User } from '../api/api';
 interface AuthContextType {
   currentUser: User | null;
   isLoading: boolean;
+  isCampusbeheer: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 }
@@ -20,6 +21,7 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const isCampusbeheer = currentUser?.role === 'campusbeheer';
 
   useEffect(() => {
     const restoreSession = async () => {
@@ -69,6 +71,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const value: AuthContextType = {
     currentUser,
     isLoading,
+    isCampusbeheer,
     login,
     logout,
   };

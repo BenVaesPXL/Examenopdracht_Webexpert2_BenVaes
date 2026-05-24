@@ -26,7 +26,6 @@ export default function RoomListScreen() {
             }
         } finally {
             setLoading(false);
-            setRefreshing(false);
         }
     };
 

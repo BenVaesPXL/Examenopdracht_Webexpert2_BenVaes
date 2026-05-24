@@ -8,7 +8,7 @@ import { useAuth } from '../providers/AuthContext';
 import { useToast } from '../providers/ToastContext';
 import { validateReportForm, sanitizeText } from '../utils/validation';
 import { handleFormError } from '../utils/errorHandling';
-import { getRooms, Room, createReport } from '../api/api';
+import { getRooms, Room, createReport, ReportStatus } from '../api/api';
 import OfflineBanner from '../components/OfflineBanner';
 
 interface FormData {
@@ -42,7 +42,7 @@ type RootStackParamList = {
 type ReportFormRouteProp = RouteProp<RootStackParamList, 'ReportForm'>;
 
 export default function ReportFormScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const route = useRoute<ReportFormRouteProp>();
   const toast = useToast();
   const { currentUser } = useAuth();
@@ -64,6 +64,12 @@ export default function ReportFormScreen() {
     description: false,
     contactInfo: false,
   });
+
+
+  const navigateBackToOrigin = () => {
+
+    navigation.goBack();
+  };
 
   useEffect(() => {
     const loadRooms = async () => {
@@ -170,7 +176,7 @@ export default function ReportFormScreen() {
         userId: currentUser.id,
         type: formData.problemType,
         description: formData.description,
-        status: 'Open',
+        status: 'Open' as ReportStatus,
         createdAt: new Date().toISOString().split('T')[0],
       };
 
@@ -195,6 +201,8 @@ export default function ReportFormScreen() {
         description: false,
         contactInfo: false,
       });
+
+      navigateBackToOrigin();
 
     } catch (error) {
       const errorToast = handleFormError(error, 'Report Form');
@@ -226,7 +234,7 @@ export default function ReportFormScreen() {
           {/* Back Button */}
           <TouchableOpacity 
             style={styles.backButton} 
-            onPress={() => navigation.goBack()}
+            onPress={navigateBackToOrigin}
           >
             <Text style={styles.backButtonText}>← BACK</Text>
           </TouchableOpacity>

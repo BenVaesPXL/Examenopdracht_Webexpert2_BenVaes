@@ -21,6 +21,7 @@ import LoginScreen from "./app/screens/LoginScreen";
 
 const ScanScreen = lazy(() => import("./app/screens/ScanScreen"));
 const RoomDetailScreen = lazy(() => import("./app/screens/RoomDetailScreen"));
+const ReportOverviewScreen = lazy(() => import("./app/screens/ReportOverviewScreen"));
 
 const navIcon = (name) => ({ color, size }) => (
   <Ionicons name={name} size={size} color={color} />
@@ -36,6 +37,10 @@ const LokaalenStack = createNativeStackNavigator({
       screen: RoomDetailScreen,
       options: { headerShown: false },
     },
+    ReportForm: {
+      screen: ReportFormScreen,
+      options: { headerShown: false },
+    },
   },
 });
 
@@ -45,8 +50,8 @@ const ProfielStack = createNativeStackNavigator({
       screen: ProfielScreen,
       options: { headerShown: false },
     },
-    ReportForm: {
-      screen: ReportFormScreen,
+    ReportOverview: {
+      screen: ReportOverviewScreen,
       options: { headerShown: false },
     },
   },

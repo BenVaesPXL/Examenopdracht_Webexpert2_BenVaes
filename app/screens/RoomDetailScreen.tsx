@@ -9,7 +9,7 @@ import OfflineBanner from '../components/OfflineBanner';
 
 type RootStackParamList = {
     RoomDetail: { id: string };
-    ReportForm: { roomId: string };
+    ReportForm: { roomId: string; returnToRoomId?: string };
 };
 
 type RoomDetailRouteProp = RouteProp<RootStackParamList, 'RoomDetail'>;
@@ -64,9 +64,8 @@ export default function RoomDetailScreen() {
     };
 
     const handleReportIssue = () => {
-        navigation.navigate('Profile', { 
-            screen: 'ReportForm',
-            params: { roomId: id }
+        navigation.navigate('ReportForm', {
+            roomId: id
         });
     };
 
