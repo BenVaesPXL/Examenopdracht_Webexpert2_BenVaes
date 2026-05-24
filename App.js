@@ -37,6 +37,10 @@ const LokaalenStack = createNativeStackNavigator({
       screen: RoomDetailScreen,
       options: { headerShown: false },
     },
+    ReportForm: {
+      screen: ReportFormScreen,
+      options: { headerShown: false },
+    },
   },
 });
 
@@ -44,10 +48,6 @@ const ProfielStack = createNativeStackNavigator({
   screens: {
     ProfileDetail: {
       screen: ProfielScreen,
-      options: { headerShown: false },
-    },
-    ReportForm: {
-      screen: ReportFormScreen,
       options: { headerShown: false },
     },
     ReportOverview: {

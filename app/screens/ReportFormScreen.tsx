@@ -36,7 +36,7 @@ interface Touched {
 }
 
 type RootStackParamList = {
-  ReportForm: { roomId?: string; returnToRoomId?: string };
+  ReportForm: { roomId?: string };
 };
 
 type ReportFormRouteProp = RouteProp<RootStackParamList, 'ReportForm'>;
@@ -65,16 +65,8 @@ export default function ReportFormScreen() {
     contactInfo: false,
   });
 
-  const returnToRoomId = route.params?.returnToRoomId;
 
   const navigateBackToOrigin = () => {
-    if (returnToRoomId) {
-      navigation.navigate('Lokalen' as never, {
-        screen: 'RoomDetail',
-        params: { id: returnToRoomId },
-      } as never);
-      return;
-    }
 
     navigation.goBack();
   };

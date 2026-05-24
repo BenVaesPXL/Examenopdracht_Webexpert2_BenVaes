@@ -64,9 +64,8 @@ export default function RoomDetailScreen() {
     };
 
     const handleReportIssue = () => {
-        navigation.navigate('Profile', { 
-            screen: 'ReportForm',
-            params: { roomId: id, returnToRoomId: id }
+        navigation.navigate('ReportForm', {
+            roomId: id
         });
     };
 
