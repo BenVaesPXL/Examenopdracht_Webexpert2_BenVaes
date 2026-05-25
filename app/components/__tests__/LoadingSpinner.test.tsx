@@ -9,12 +9,12 @@ describe('LoadingSpinner Component', () => {
   });
 
   it('renders with visible prop true', () => {
-    render(<LoadingSpinner visible={true} />);
+    render(<LoadingSpinner overlay={true} />);
     expect(screen.UNSAFE_root).toBeTruthy();
   });
 
   it('renders with custom message', () => {
-    render(<LoadingSpinner message="Loading data..." />);
+    render(<LoadingSpinner text="Loading data..." />);
     expect(screen.UNSAFE_root).toBeTruthy();
   });
 
