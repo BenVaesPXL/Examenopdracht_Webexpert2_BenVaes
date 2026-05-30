@@ -24,7 +24,9 @@ describe('AuthContext', () => {
     { id: 'u2', name: 'Admin', email: 'admin@example.com', password: 'admin123', role: 'campusbeheer' },
   ];
 
-  it('should initialize with no user and loading true', () => {
+  it('should initialize with no user and loading true', async () => {
+    (SecureStore.getItemAsync as jest.Mock).mockResolvedValueOnce(null);
+
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <AuthProvider>{children}</AuthProvider>
     );
@@ -32,6 +34,23 @@ describe('AuthContext', () => {
 
     expect(result.current.currentUser).toBeNull();
     expect(result.current.isLoading).toBe(true);
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
+  });
+
+  it('should clear loading after the initial session check', async () => {
+    (SecureStore.getItemAsync as jest.Mock).mockResolvedValueOnce(null);
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <AuthProvider>{children}</AuthProvider>
+    );
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
   });
 
   it('should restore session on mount if token exists', async () => {

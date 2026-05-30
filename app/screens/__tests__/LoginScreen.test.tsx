@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react-native';
+import { render, screen, waitFor } from '@testing-library/react-native';
 import LoginScreen from '../LoginScreen';
 import { AuthProvider } from '../../providers/AuthContext';
 import { ToastProvider } from '../../providers/ToastContext';
@@ -25,7 +25,8 @@ describe('LoginScreen - User Flow', () => {
     { id: 'u1', name: 'Test User', email: 'test@pxl.be', password: 'password123', role: 'student' },
   ];
 
-  it('displays login form with email and password fields', () => {
+  it('displays login form with email and password fields', async () => {
+    (SecureStore.getItemAsync as jest.Mock).mockResolvedValueOnce(null);
     (API.getUsers as jest.Mock).mockResolvedValueOnce(mockUsers);
 
     render(
@@ -36,10 +37,13 @@ describe('LoginScreen - User Flow', () => {
       </AuthProvider>
     );
 
-    expect(screen.UNSAFE_root).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByText('Sign In')).toBeTruthy();
+    });
   });
 
   it('handles successful login with valid credentials', async () => {
+    (SecureStore.getItemAsync as jest.Mock).mockResolvedValueOnce(null);
     (API.getUsers as jest.Mock).mockResolvedValueOnce(mockUsers);
     (SecureStore.setItemAsync as jest.Mock).mockResolvedValueOnce(undefined);
 
@@ -51,7 +55,9 @@ describe('LoginScreen - User Flow', () => {
       </AuthProvider>
     );
 
-    expect(screen.UNSAFE_root).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByText('Sign In')).toBeTruthy();
+    });
   });
 });
 

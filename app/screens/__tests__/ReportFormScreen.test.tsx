@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react-native';
+import { render, screen, waitFor } from '@testing-library/react-native';
 import ReportFormScreen from '../ReportFormScreen';
 import { AuthProvider } from '../../providers/AuthContext';
 import { ToastProvider } from '../../providers/ToastContext';
@@ -24,7 +24,12 @@ describe('ReportFormScreen - Report Creation Flow', () => {
     { id: 'u1', name: 'Test User', email: 'test@pxl.be', password: 'password123', role: 'student' },
   ];
 
-  it('renders report form screen', () => {
+  const mockRooms = [
+    { id: 'A101', name: 'Room A101', floor: 1, capacity: 20, type: 'Classroom', building: 'Main' },
+  ];
+
+  it('renders report form screen', async () => {
+    (API.getRooms as jest.Mock).mockResolvedValueOnce(mockRooms);
     (API.getUsers as jest.Mock).mockResolvedValueOnce(mockUsers);
 
     render(
@@ -35,10 +40,13 @@ describe('ReportFormScreen - Report Creation Flow', () => {
       </AuthProvider>
     );
 
-    expect(screen.UNSAFE_root).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByText('Report an Issue')).toBeTruthy();
+    });
   });
 
   it('displays form with room ID from route params', () => {
+    (API.getRooms as jest.Mock).mockResolvedValueOnce(mockRooms);
     (API.getUsers as jest.Mock).mockResolvedValueOnce(mockUsers);
 
     render(
@@ -49,7 +57,9 @@ describe('ReportFormScreen - Report Creation Flow', () => {
       </AuthProvider>
     );
 
-    expect(screen.UNSAFE_root).toBeTruthy();
+    return waitFor(() => {
+      expect(screen.getByText('Report an Issue')).toBeTruthy();
+    });
   });
 });
 

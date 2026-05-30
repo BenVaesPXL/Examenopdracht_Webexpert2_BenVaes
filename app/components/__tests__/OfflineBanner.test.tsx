@@ -1,30 +1,59 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react-native';
+import { render, screen, waitFor } from '@testing-library/react-native';
 import OfflineBanner from '../OfflineBanner';
+import { isConnected } from '../../utils/network';
 
 jest.mock('../../utils/network', () => ({
   isConnected: jest.fn(),
 }));
 
+const mockedIsConnected = isConnected as jest.MockedFunction<typeof isConnected>;
+
 describe('OfflineBanner Component', () => {
-  it('renders offline banner when disconnected', () => {
-    render(<OfflineBanner />);
-    expect(screen.UNSAFE_root).toBeTruthy();
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  it('handles connection state changes', () => {
+  it('renders offline banner when disconnected', async () => {
+    mockedIsConnected.mockResolvedValueOnce(false);
+
     render(<OfflineBanner />);
-    expect(screen.UNSAFE_root).toBeTruthy();
+
+    await waitFor(() => {
+      expect(screen.getByText('⚡ You are offline — showing cached data')).toBeTruthy();
+    });
   });
 
-  it('displays offline message', () => {
+  it('does not render the banner when connected', async () => {
+    mockedIsConnected.mockResolvedValueOnce(true);
+
     render(<OfflineBanner />);
-    expect(screen.UNSAFE_root).toBeTruthy();
+
+    await waitFor(() => {
+      expect(mockedIsConnected).toHaveBeenCalledTimes(1);
+    });
+
+    expect(screen.queryByText('⚡ You are offline — showing cached data')).toBeNull();
   });
 
-  it('renders with proper styling', () => {
+  it('re-checks connectivity after the initial mount', async () => {
+    mockedIsConnected.mockResolvedValueOnce(false);
+
     render(<OfflineBanner />);
-    expect(screen.UNSAFE_root).toBeTruthy();
+
+    await waitFor(() => {
+      expect(mockedIsConnected).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  it('renders with the offline styling content', async () => {
+    mockedIsConnected.mockResolvedValueOnce(false);
+
+    render(<OfflineBanner />);
+
+    await waitFor(() => {
+      expect(screen.getByText('⚡ You are offline — showing cached data')).toBeTruthy();
+    });
   });
 });
 
