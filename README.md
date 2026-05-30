@@ -153,7 +153,6 @@ Verbeteringsvoorstellen (concrete stappen)
 1) QR scanner testen en verbeteren
    - Genereer test QR-codes die de app verwacht (bijv. room id or room URL). Gebruik een online QR generator of `qrencode` CLI.
    - Test op een fysiek device (Expo Go) omdat simulator camera ondersteuning beperkt kan zijn.
-   - Automatiseer tests: bouw E2E-tests (Detox of Appium) die QR-scan flow mocken of gebruiken met pre-recorded camera input / virtual camera feed.
 
 2) Configuratie
    - Maak `BASE_URL` configureerbaar via environment variables / config file (e.g. using `app.config.js` or a small config module) en support different environments (development/staging/production).
@@ -185,11 +184,6 @@ End-to-end tests (aanbevolen)
   - Login flow
   - Create report
   - QR-scan flow (of mock camera input)
-
-Manual QR-scan test stappen (zonder sample images)
-1) Kies wat je wilt encoderen in de QR (bijv. een room id zoals `A101` of een URL `findit://room/A101`).
-2) Genereer een QR-code met een online generator of met CLI (bijv. `brew install qrencode` en dan `qrencode -o roomA101.png "A101"`).
-3) Open de image op een tweede device/screen en scan met de app op je test device of gebruik the simulator camera passthrough features.
 
 Deployment notes
 ----------------
