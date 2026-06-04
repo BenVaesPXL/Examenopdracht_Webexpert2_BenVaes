@@ -45,7 +45,7 @@ export default function LoginScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <View style={styles.header}>
-          <Text style={styles.title}>FindIt</Text>
+          <Text style={styles.title}>Hogeschool PXL</Text>
           <Text style={styles.subtitle}>Sign in with your PXL account</Text>
         </View>
 

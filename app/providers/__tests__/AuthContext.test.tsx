@@ -24,6 +24,8 @@ describe('AuthContext', () => {
     { id: 'u2', name: 'Admin', email: 'admin@example.com', password: 'admin123', role: 'campusbeheer' },
   ];
 
+  const mockAuthUserJson = JSON.stringify(mockUsers[0]);
+
   it('should initialize with no user and loading true', async () => {
     (SecureStore.getItemAsync as jest.Mock).mockResolvedValueOnce(null);
 
@@ -53,9 +55,8 @@ describe('AuthContext', () => {
     });
   });
 
-  it('should restore session on mount if token exists', async () => {
-    (SecureStore.getItemAsync as jest.Mock).mockResolvedValueOnce('u1');
-    (API.getUsers as jest.Mock).mockResolvedValueOnce(mockUsers);
+  it('should restore session on mount if stored user exists', async () => {
+    (SecureStore.getItemAsync as jest.Mock).mockResolvedValueOnce(mockAuthUserJson);
 
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <AuthProvider>{children}</AuthProvider>
@@ -67,7 +68,7 @@ describe('AuthContext', () => {
     });
 
     expect(result.current.currentUser).toEqual(mockUsers[0]);
-    expect(SecureStore.getItemAsync).toHaveBeenCalledWith('auth_user_id');
+    expect(SecureStore.getItemAsync).toHaveBeenCalledWith('auth_user');
   });
 
   it('should clear loading if no stored token on mount', async () => {
@@ -99,7 +100,7 @@ describe('AuthContext', () => {
     });
 
     expect(result.current.currentUser).toEqual(mockUsers[0]);
-    expect(SecureStore.setItemAsync).toHaveBeenCalledWith('auth_user_id', 'u1');
+    expect(SecureStore.setItemAsync).toHaveBeenCalledWith('auth_user', JSON.stringify(mockUsers[0]));
   });
 
   it('should reject login with wrong password', async () => {
@@ -157,7 +158,7 @@ describe('AuthContext', () => {
     });
 
     expect(result.current.currentUser).toBeNull();
-    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('auth_user_id');
+    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('auth_user');
   });
 
   it('should identify campusbeheer role correctly', async () => {

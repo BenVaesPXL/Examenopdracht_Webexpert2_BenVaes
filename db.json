@@ -249,6 +249,24 @@
       "status": "In Behandeling",
       "createdAt": "2026-05-22",
       "id": "8LgFqY3NsW8"
+    },
+    {
+      "roomId": "A204",
+      "userId": "1",
+      "type": "Technisch",
+      "description": "De Beamer gaat niet meer aan",
+      "status": "Opgelost",
+      "createdAt": "2026-05-30",
+      "id": "x26Fpo8S0Eo"
+    },
+    {
+      "roomId": "B105",
+      "userId": "1",
+      "type": "Technisch",
+      "description": "De beamer maakt een zeer irritant geluid",
+      "status": "In Behandeling",
+      "createdAt": "2026-05-30",
+      "id": "nC9WUrgEAzw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

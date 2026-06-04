@@ -10,7 +10,7 @@ interface AuthContextType {
   logout: () => Promise<void>;
 }
 
-const AUTH_USER_ID_KEY = 'auth_user_id';
+const AUTH_USER_KEY = 'auth_user';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -26,19 +26,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     const restoreSession = async () => {
       try {
-        const storedUserId = await SecureStore.getItemAsync(AUTH_USER_ID_KEY);
+        const storedUserJson = await SecureStore.getItemAsync(AUTH_USER_KEY);
 
-        if (!storedUserId) {
-          return;
-        }
-
-        const users = await getUsers();
-        const restoredUser = users.find(user => user.id === storedUserId);
-
-        if (restoredUser) {
-          setCurrentUser(restoredUser);
-        } else {
-          await SecureStore.deleteItemAsync(AUTH_USER_ID_KEY);
+        if (storedUserJson) {
+          try {
+            setCurrentUser(JSON.parse(storedUserJson) as User);
+          } catch {
+            await SecureStore.deleteItemAsync(AUTH_USER_KEY);
+          }
         }
       } finally {
         setIsLoading(false);
@@ -59,12 +54,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
       throw new Error('Invalid email or password');
     }
 
-    await SecureStore.setItemAsync(AUTH_USER_ID_KEY, user.id);
+    await SecureStore.setItemAsync(AUTH_USER_KEY, JSON.stringify(user));
     setCurrentUser(user);
   };
 
   const logout = async () => {
-    await SecureStore.deleteItemAsync(AUTH_USER_ID_KEY);
+    await SecureStore.deleteItemAsync(AUTH_USER_KEY);
     setCurrentUser(null);
   };
 
