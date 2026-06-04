@@ -166,6 +166,9 @@ Verbeteringsvoorstellen (concrete stappen)
 5) Backend
    - Vervang `json-server` door een echte backend (Node/Express, Firebase, etc.) met validation, auth en persisted storage.
 
+6) Extra features 
+   - zoals push notifications, instellingen, user profile management, etc.
+
 Teststrategie
 -------------
 Unit & integration tests
@@ -178,19 +181,11 @@ npm test
 
 - Tests aanwezig in: `__tests__/*` en onder `app/*/__tests__`.
 
-
-End-to-end tests (aanbevolen)
-- Voor E2E: gebruik Detox (voor native) of Appium. E2E scenarios to add:
-  - Login flow
-  - Create report
-  - QR-scan flow (of mock camera input)
-
 Deployment notes
 ----------------
 - Dit project is momenteel gericht op development. Voor productie:
   - Zorg voor een echte backend met secure auth.
   - Verwijder of vervang plaintext credentials in `db.json`.
-  - Configureer build pipelines (EAS, App Store / Play Store) en CI.
 
 Where to look in the codebase
 -----------------------------
