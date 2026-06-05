@@ -2,10 +2,11 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useState, useEffect } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { getRooms, getScheduleByRoom, Room, Schedule } from '../api/api';
 import { useAuth } from '../providers/AuthContext';
 import { useToast } from '../providers/ToastContext';
 import { handleApiError } from '../utils/errorHandling';
+import { getCachedRooms, getCachedScheduleByRoom } from '../utils/cachedApi';
+import { Room, Schedule } from '../api/api';
 import { FullScreenSkeleton } from '../components/LoadingSpinner';
 import OfflineBanner from '../components/OfflineBanner';
 import Animated, { FadeInRight } from 'react-native-reanimated';
@@ -23,14 +24,14 @@ export default function HomeScreen() {
     useEffect(() => {
         const timer = setInterval(() => {
             setCurrentTime(new Date());
-        }, 60000); // Update every minute
+        }, 60000);
 
         const fetchData = async () => {
             try {
-                const roomsData = await getRooms();
-                
+                const roomsData = await getCachedRooms();
+
                 const allSchedules = await Promise.all(
-                    roomsData.map(room => getScheduleByRoom(room.id))
+                    roomsData.map(room => getCachedScheduleByRoom(room.id))
                 );
                 const flatSchedules = allSchedules.flat();
                 
@@ -60,7 +61,6 @@ export default function HomeScreen() {
                 return startA - startB;
             });
 
-        // Find active schedule
         const active = todaySchedules.find(schedule => {
             const start = parseInt(schedule.start.split(':')[0]) * 60 + parseInt(schedule.start.split(':')[1]);
             const end = parseInt(schedule.end.split(':')[0]) * 60 + parseInt(schedule.end.split(':')[1]);
@@ -69,7 +69,6 @@ export default function HomeScreen() {
 
         if (active) return { type: 'ACTIVE', schedule: active };
 
-        // Find next upcoming schedule
         const upcoming = todaySchedules.find(schedule => {
             const start = parseInt(schedule.start.split(':')[0]) * 60 + parseInt(schedule.start.split(':')[1]);
             return nowMinutes < start;
@@ -141,7 +140,7 @@ export default function HomeScreen() {
             
             <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
                 <View style={styles.mainContent}>
-                    {/* Hero Card - Dynamic Activity */}
+
                     <View style={styles.heroCard}>
                         <View style={styles.heroHeader}>
                             <View style={styles.heroLeft}>
@@ -177,7 +176,7 @@ export default function HomeScreen() {
                         </View>
                     </View>
 
-                    {/* Recently Visited Section */}
+
                     <View style={styles.recentSection}>
                         <View style={styles.recentHeader}>
                             <Text style={styles.recentTitle}>RECENTLY VISITED</Text>
@@ -229,9 +228,9 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     mainContent: {
-        paddingTop: 32, // Reduced since header is now in normal flow
+        paddingTop: 32,
         paddingHorizontal: 16,
-        paddingBottom: 100, // Add space for bottom tab bar
+        paddingBottom: 100,
         gap: 32,
     },
     heroCard: {
@@ -383,15 +382,15 @@ const styles = StyleSheet.create({
         width: 4,
         height: 7,
     },
-        header: {
-        height: 80, // Header height
+    header: {
+        height: 80,
         backgroundColor: 'rgba(19, 19, 19, 0.9)',
         flexDirection: 'row',
         justifyContent: 'flex-start',
         alignItems: 'center',
         paddingHorizontal: 24,
-        paddingTop: 10, // Add some top padding
-        paddingBottom: 10, // Add bottom padding
+        paddingTop: 10,
+        paddingBottom: 10,
     },
     headerContent: {
         flexDirection: 'row',
