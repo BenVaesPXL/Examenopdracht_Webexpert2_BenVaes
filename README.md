@@ -132,8 +132,8 @@ Geïmplementeerde features
 -------------------------
 - User authentication flow (mocked against users in `db.json`) — login via `LoginScreen`.
 - Room listing (`RoomListScreen`) — toont rooms uit GET /rooms.
-- Room detail (`RoomDetailScreen`) — toont room details en schedule via GET /rooms/:id en GET /schedule?roomId=.
-- Report creation (`ReportFormScreen`) — POST /reports.
+- Room detail (`RoomDetailScreen`) — toont room details en schedule via de cached API layer (`getCachedRoom`, `getCachedScheduleByRoom`) met offline fallback.
+- Report creation (`ReportFormScreen`) — laadt rooms via de cached API layer en verstuurt reports online via `submitReport`.
 - Reports overzicht per user (`ReportOverviewScreen`) — GET /reports.
 - Basic offline/caching utilities (in `app/utils/cache.ts` / `cachedApi.ts`).
 - Global toast notifications and loading spinner.
