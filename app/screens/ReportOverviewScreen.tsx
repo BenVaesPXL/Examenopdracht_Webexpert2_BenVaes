@@ -8,7 +8,7 @@ import { useAuth } from '../providers/AuthContext';
 import { useToast } from '../providers/ToastContext';
 import { getCachedRooms, getCachedReports, updateCachedReportStatus } from '../utils/cachedApi';
 import { handleFormError } from '../utils/errorHandling';
-import { Room, Report, ReportStatus } from '../api/api';
+import { Room, Report, ReportStatus, User, getUsers } from '../api/api';
 
 const statusOptions: ReportStatus[] = ['Open', 'In Behandeling', 'Opgelost'];
 type StatusFilter = ReportStatus | 'All';
@@ -26,6 +26,7 @@ export default function ReportOverviewScreen() {
   const { currentUser, isCampusbeheer } = useAuth();
   const [reports, setReports] = useState<Report[]>([]);
   const [rooms, setRooms] = useState<Room[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingReportId, setUpdatingReportId] = useState<string | null>(null);
   const [selectedFilter, setSelectedFilter] = useState<StatusFilter>('All');
@@ -37,8 +38,10 @@ export default function ReportOverviewScreen() {
           getCachedRooms(),
           getCachedReports(),
         ]);
+        const usersData = await getUsers().catch(() => [] as User[]);
 
         setRooms(roomsData);
+        setUsers(usersData);
         setReports(
           [...reportsData].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         );
@@ -59,6 +62,13 @@ export default function ReportOverviewScreen() {
       return acc;
     }, {});
   }, [rooms]);
+
+  const userMap = useMemo(() => {
+    return users.reduce<Record<string, User>>((acc, user) => {
+      acc[user.id] = user;
+      return acc;
+    }, {});
+  }, [users]);
 
   const summary = useMemo(() => {
     return reports.reduce(
@@ -148,7 +158,7 @@ export default function ReportOverviewScreen() {
 
         <View style={styles.metaRow}>
           <Text style={styles.metaLabel}>Reporter</Text>
-          <Text style={styles.metaValue}>{report.userId}</Text>
+          <Text style={styles.metaValue}>{userMap[report.userId]?.name || report.userId}</Text>
         </View>
 
         <View style={styles.statusRow}>

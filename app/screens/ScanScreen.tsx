@@ -2,18 +2,13 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-type RootStackParamList = {
-    RoomDetail: { id: string };
-};
 
 const SCAN_AREA_SIZE = 250;
 
 export default function ScanScreen() {
     const [permission, requestPermission] = useCameraPermissions();
     const [scanned, setScanned] = useState(false);
-    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+    const navigation = useNavigation<any>();
     const isFocused = useIsFocused();
 
     if (!permission) {
@@ -40,8 +35,6 @@ export default function ScanScreen() {
         
         if (roomIdMatch) {
             const roomId = roomIdMatch[0];
-            // Navigate to RoomDetail via the Lokalen stack
-            // @ts-ignore - Navigation type nesting can be complex
             navigation.navigate('Lokalen', {
                 screen: 'RoomDetail',
                 params: { id: roomId }

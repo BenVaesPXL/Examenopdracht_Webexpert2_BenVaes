@@ -27,7 +27,7 @@ const navIcon = (name) => ({ color, size }) => (
   <Ionicons name={name} size={size} color={color} />
 );
 
-const LokaalenStack = createNativeStackNavigator({
+const LokalenStack = createNativeStackNavigator({
   screens: {
     RoomList: {
       screen: RoomListScreen,
@@ -98,7 +98,7 @@ const Tabs = createBottomTabNavigator({
       },
     },
     Lokalen: {
-      screen: LokaalenStack,
+      screen: LokalenStack,
       options: {
         headerShown: false,
         tabBarLabel: "ROOMS",

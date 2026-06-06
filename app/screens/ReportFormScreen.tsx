@@ -8,7 +8,8 @@ import { useAuth } from '../providers/AuthContext';
 import { useToast } from '../providers/ToastContext';
 import { validateReportForm, sanitizeText } from '../utils/validation';
 import { handleFormError } from '../utils/errorHandling';
-import { getRooms, Room, createReport, ReportStatus } from '../api/api';
+import { getCachedRooms, submitReport } from '../utils/cachedApi';
+import { Room, ReportStatus } from '../api/api';
 import OfflineBanner from '../components/OfflineBanner';
 
 interface FormData {
@@ -74,7 +75,7 @@ export default function ReportFormScreen() {
   useEffect(() => {
     const loadRooms = async () => {
       try {
-        const roomsData = await getRooms();
+        const roomsData = await getCachedRooms();
         setRooms(roomsData);
         
         if (route.params?.roomId) {
@@ -180,8 +181,8 @@ export default function ReportFormScreen() {
         createdAt: new Date().toISOString().split('T')[0],
       };
 
-      await createReport(reportData);
-      
+      await submitReport(reportData);
+
       // Show success message
       toast.showSuccess('Report Submitted', 'Your issue has been reported successfully.');
       

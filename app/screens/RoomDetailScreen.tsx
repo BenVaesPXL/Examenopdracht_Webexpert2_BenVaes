@@ -4,7 +4,8 @@ import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { getRoom, getScheduleByRoom, Room, Schedule } from '../api/api';
+import { Room, Schedule } from '../api/api';
+import { getCachedRoom, getCachedScheduleByRoom } from '../utils/cachedApi';
 import OfflineBanner from '../components/OfflineBanner';
 
 type RootStackParamList = {
@@ -22,14 +23,22 @@ export default function RoomDetailScreen() {
     const [room, setRoom] = useState<Room | null>(null);
     const [schedule, setSchedule] = useState<Schedule[]>([]);
     const [loading, setLoading] = useState(true);
-    const [currentTime] = useState(new Date());
+    const [currentTime, setCurrentTime] = useState(new Date());
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentTime(new Date());
+        }, 60000);
+
+        return () => clearInterval(timer);
+    }, []);
 
     useEffect(() => {
         const fetchData = async () => {
             try {
                 const [roomData, scheduleData] = await Promise.all([
-                    getRoom(id),
-                    getScheduleByRoom(id)
+                    getCachedRoom(id),
+                    getCachedScheduleByRoom(id)
                 ]);
                 setRoom(roomData);
                 
